@@ -54,3 +54,18 @@ All money uses integer USD cents. See the
 
 No real business outcomes or forecast performance are implied by the
 artificial seasonal quantity pattern.
+
+## Patch 02 — Normalized SQLite warehouse
+
+```sh
+python -m datapulse import-db data/example --database artifacts/retail.sqlite
+python -m datapulse import-db data/example --database artifacts/retail.sqlite
+python -m datapulse audit-db artifacts/retail.sqlite
+```
+
+The first import commits the catalog, normalized facts and source manifest
+in one transaction after audit. Repeating that import returns
+`already_imported` without duplicate rows. A different dataset requires
+a fresh database path. Read-only audit reconstructs and replays the
+source from SQL facts and reconciles count, unit and cent totals.
+See [warehouse design and accounting](docs/warehouse.md).

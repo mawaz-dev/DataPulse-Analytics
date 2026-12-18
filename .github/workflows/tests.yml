@@ -23,3 +23,11 @@ jobs:
           name: datapulse-synthetic-dataset
           path: artifacts/dataset/
           if-no-files-found: error
+      - run: python -m datapulse import-db artifacts/dataset --database artifacts/retail.sqlite
+      - run: python -m datapulse import-db artifacts/dataset --database artifacts/retail.sqlite
+      - run: python -m datapulse audit-db artifacts/retail.sqlite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datapulse-verified-database
+          path: artifacts/retail.sqlite
+          if-no-files-found: error
