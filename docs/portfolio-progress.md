@@ -9,7 +9,8 @@
 - Patch 05: responsive HTML/CSS dashboard, accessible KPI and monthly views, interactive JavaScript filters and chart, real Chromium desktop/mobile walkthrough and screenshot/video capture.
 - Patch 06: five interactive breakdown dimensions, group-to-filter drill-down, filtered CSV attachment and independent API/browser export checks.
 - Patch 07: monthly chronological forecast baseline using last value, seasonal naive and exact rational least-squares trend; complete-month cutoff, no later training observations, deterministic tests and CLI.
-- Next: rolling-origin backtesting.
+- Patch 08: expanding-window rolling-origin evaluation, per-horizon and pooled MAE/WAPE, fold-level actuals and prediction evidence, deterministic tests and benchmark example. Added verified real dashboard captures and short walkthrough.
+- Next: robust past-only anomaly screening.
 
 Only fictional transaction data is supported. No customer or payment
 details or real business claims.

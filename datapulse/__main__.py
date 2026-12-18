@@ -30,6 +30,10 @@ def main(argv=None):
     prediction.add_argument("database")
     prediction.add_argument("--cutoff", default="2025-06")
     prediction.add_argument("--horizon", type=int, default=3)
+    evaluation = commands.add_parser("backtest", help="Evaluate forecasting baselines with rolling origins")
+    evaluation.add_argument("database")
+    evaluation.add_argument("--horizon", type=int, default=3)
+    evaluation.add_argument("--min-train", type=int, default=12)
     args = p.parse_args(argv)
     try:
         if args.command == "generate":
@@ -45,6 +49,9 @@ def main(argv=None):
         elif args.command == "forecast":
             from datapulse.forecast import forecast
             result = forecast(args.database, args.cutoff, args.horizon)
+        elif args.command == "backtest":
+            from datapulse.backtest import backtest
+            result = backtest(args.database, args.horizon, args.min_train)
         else:
             from datapulse.analytics import Filters, report, export_report
             filters = Filters(start=args.start, end=args.end, store_id=args.store_id,

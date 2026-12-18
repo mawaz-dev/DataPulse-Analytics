@@ -1,0 +1,436 @@
+{
+  "folds": [
+    {
+      "actual_cents": 622642,
+      "month": "2025-01",
+      "predictions_cents": {
+        "last_value": 1088222,
+        "linear_trend": 871606,
+        "seasonal_naive": 634831
+      },
+      "step": 1,
+      "training_cutoff": "2024-12"
+    },
+    {
+      "actual_cents": 387920,
+      "month": "2025-02",
+      "predictions_cents": {
+        "last_value": 1088222,
+        "linear_trend": 898668,
+        "seasonal_naive": 637640
+      },
+      "step": 2,
+      "training_cutoff": "2024-12"
+    },
+    {
+      "actual_cents": 536301,
+      "month": "2025-03",
+      "predictions_cents": {
+        "last_value": 1088222,
+        "linear_trend": 925729,
+        "seasonal_naive": 596129
+      },
+      "step": 3,
+      "training_cutoff": "2024-12"
+    },
+    {
+      "actual_cents": 387920,
+      "month": "2025-02",
+      "predictions_cents": {
+        "last_value": 622642,
+        "linear_trend": 822063,
+        "seasonal_naive": 637640
+      },
+      "step": 1,
+      "training_cutoff": "2025-01"
+    },
+    {
+      "actual_cents": 536301,
+      "month": "2025-03",
+      "predictions_cents": {
+        "last_value": 622642,
+        "linear_trend": 840917,
+        "seasonal_naive": 596129
+      },
+      "step": 2,
+      "training_cutoff": "2025-01"
+    },
+    {
+      "actual_cents": 571610,
+      "month": "2025-04",
+      "predictions_cents": {
+        "last_value": 622642,
+        "linear_trend": 859770,
+        "seasonal_naive": 554480
+      },
+      "step": 3,
+      "training_cutoff": "2025-01"
+    },
+    {
+      "actual_cents": 536301,
+      "month": "2025-03",
+      "predictions_cents": {
+        "last_value": 387920,
+        "linear_trend": 716876,
+        "seasonal_naive": 596129
+      },
+      "step": 1,
+      "training_cutoff": "2025-02"
+    },
+    {
+      "actual_cents": 571610,
+      "month": "2025-04",
+      "predictions_cents": {
+        "last_value": 387920,
+        "linear_trend": 723325,
+        "seasonal_naive": 554480
+      },
+      "step": 2,
+      "training_cutoff": "2025-02"
+    },
+    {
+      "actual_cents": 510477,
+      "month": "2025-05",
+      "predictions_cents": {
+        "last_value": 387920,
+        "linear_trend": 729775,
+        "seasonal_naive": 752213
+      },
+      "step": 3,
+      "training_cutoff": "2025-02"
+    },
+    {
+      "actual_cents": 571610,
+      "month": "2025-04",
+      "predictions_cents": {
+        "last_value": 536301,
+        "linear_trend": 675172,
+        "seasonal_naive": 554480
+      },
+      "step": 1,
+      "training_cutoff": "2025-03"
+    },
+    {
+      "actual_cents": 510477,
+      "month": "2025-05",
+      "predictions_cents": {
+        "last_value": 536301,
+        "linear_trend": 677107,
+        "seasonal_naive": 752213
+      },
+      "step": 2,
+      "training_cutoff": "2025-03"
+    },
+    {
+      "actual_cents": 466722,
+      "month": "2025-06",
+      "predictions_cents": {
+        "last_value": 536301,
+        "linear_trend": 679042,
+        "seasonal_naive": 641598
+      },
+      "step": 3,
+      "training_cutoff": "2025-03"
+    },
+    {
+      "actual_cents": 510477,
+      "month": "2025-05",
+      "predictions_cents": {
+        "last_value": 571610,
+        "linear_trend": 651217,
+        "seasonal_naive": 752213
+      },
+      "step": 1,
+      "training_cutoff": "2025-04"
+    },
+    {
+      "actual_cents": 466722,
+      "month": "2025-06",
+      "predictions_cents": {
+        "last_value": 571610,
+        "linear_trend": 650867,
+        "seasonal_naive": 641598
+      },
+      "step": 2,
+      "training_cutoff": "2025-04"
+    },
+    {
+      "actual_cents": 605018,
+      "month": "2025-07",
+      "predictions_cents": {
+        "last_value": 571610,
+        "linear_trend": 650518,
+        "seasonal_naive": 718629
+      },
+      "step": 3,
+      "training_cutoff": "2025-04"
+    },
+    {
+      "actual_cents": 466722,
+      "month": "2025-06",
+      "predictions_cents": {
+        "last_value": 510477,
+        "linear_trend": 617752,
+        "seasonal_naive": 641598
+      },
+      "step": 1,
+      "training_cutoff": "2025-05"
+    },
+    {
+      "actual_cents": 605018,
+      "month": "2025-07",
+      "predictions_cents": {
+        "last_value": 510477,
+        "linear_trend": 614643,
+        "seasonal_naive": 718629
+      },
+      "step": 2,
+      "training_cutoff": "2025-05"
+    },
+    {
+      "actual_cents": 707503,
+      "month": "2025-08",
+      "predictions_cents": {
+        "last_value": 510477,
+        "linear_trend": 611534,
+        "seasonal_naive": 582628
+      },
+      "step": 3,
+      "training_cutoff": "2025-05"
+    },
+    {
+      "actual_cents": 605018,
+      "month": "2025-07",
+      "predictions_cents": {
+        "last_value": 466722,
+        "linear_trend": 581081,
+        "seasonal_naive": 718629
+      },
+      "step": 1,
+      "training_cutoff": "2025-06"
+    },
+    {
+      "actual_cents": 707503,
+      "month": "2025-08",
+      "predictions_cents": {
+        "last_value": 466722,
+        "linear_trend": 575322,
+        "seasonal_naive": 582628
+      },
+      "step": 2,
+      "training_cutoff": "2025-06"
+    },
+    {
+      "actual_cents": 443405,
+      "month": "2025-09",
+      "predictions_cents": {
+        "last_value": 466722,
+        "linear_trend": 569564,
+        "seasonal_naive": 592327
+      },
+      "step": 3,
+      "training_cutoff": "2025-06"
+    },
+    {
+      "actual_cents": 707503,
+      "month": "2025-08",
+      "predictions_cents": {
+        "last_value": 605018,
+        "linear_trend": 580362,
+        "seasonal_naive": 582628
+      },
+      "step": 1,
+      "training_cutoff": "2025-07"
+    },
+    {
+      "actual_cents": 443405,
+      "month": "2025-09",
+      "predictions_cents": {
+        "last_value": 605018,
+        "linear_trend": 574981,
+        "seasonal_naive": 592327
+      },
+      "step": 2,
+      "training_cutoff": "2025-07"
+    },
+    {
+      "actual_cents": 579814,
+      "month": "2025-10",
+      "predictions_cents": {
+        "last_value": 605018,
+        "linear_trend": 569601,
+        "seasonal_naive": 520932
+      },
+      "step": 3,
+      "training_cutoff": "2025-07"
+    },
+    {
+      "actual_cents": 443405,
+      "month": "2025-09",
+      "predictions_cents": {
+        "last_value": 707503,
+        "linear_trend": 600409,
+        "seasonal_naive": 592327
+      },
+      "step": 1,
+      "training_cutoff": "2025-08"
+    },
+    {
+      "actual_cents": 579814,
+      "month": "2025-10",
+      "predictions_cents": {
+        "last_value": 707503,
+        "linear_trend": 596845,
+        "seasonal_naive": 520932
+      },
+      "step": 2,
+      "training_cutoff": "2025-08"
+    },
+    {
+      "actual_cents": 1299252,
+      "month": "2025-11",
+      "predictions_cents": {
+        "last_value": 707503,
+        "linear_trend": 593281,
+        "seasonal_naive": 1028871
+      },
+      "step": 3,
+      "training_cutoff": "2025-08"
+    },
+    {
+      "actual_cents": 579814,
+      "month": "2025-10",
+      "predictions_cents": {
+        "last_value": 443405,
+        "linear_trend": 566940,
+        "seasonal_naive": 520932
+      },
+      "step": 1,
+      "training_cutoff": "2025-09"
+    },
+    {
+      "actual_cents": 1299252,
+      "month": "2025-11",
+      "predictions_cents": {
+        "last_value": 443405,
+        "linear_trend": 561336,
+        "seasonal_naive": 1028871
+      },
+      "step": 2,
+      "training_cutoff": "2025-09"
+    },
+    {
+      "actual_cents": 1168520,
+      "month": "2025-12",
+      "predictions_cents": {
+        "last_value": 443405,
+        "linear_trend": 555733,
+        "seasonal_naive": 1088222
+      },
+      "step": 3,
+      "training_cutoff": "2025-09"
+    }
+  ],
+  "horizon": 3,
+  "metric": "net_revenue_cents",
+  "metrics": {
+    "last_value": {
+      "by_step": [
+        {
+          "absolute_error_cents": 1630168,
+          "mae_cents": 163016.8,
+          "observations": 10,
+          "step": 1,
+          "wape_percent": 30.0137
+        },
+        {
+          "absolute_error_cents": 2581516,
+          "mae_cents": 258151.6,
+          "observations": 10,
+          "step": 2,
+          "wape_percent": 42.2644
+        },
+        {
+          "absolute_error_cents": 2390908,
+          "mae_cents": 239090.8,
+          "observations": 10,
+          "step": 3,
+          "wape_percent": 34.7081
+        }
+      ],
+      "overall": {
+        "absolute_error_cents": 6602592,
+        "mae_cents": 220086.4,
+        "observations": 30,
+        "wape_percent": 35.829
+      }
+    },
+    "linear_trend": {
+      "by_step": [
+        {
+          "absolute_error_cents": 1579970,
+          "mae_cents": 157997.0,
+          "observations": 10,
+          "step": 1,
+          "wape_percent": 29.0895
+        },
+        {
+          "absolute_error_cents": 2346183,
+          "mae_cents": 234618.3,
+          "observations": 10,
+          "step": 2,
+          "wape_percent": 38.4115
+        },
+        {
+          "absolute_error_cents": 2705805,
+          "mae_cents": 270580.5,
+          "observations": 10,
+          "step": 3,
+          "wape_percent": 39.2793
+        }
+      ],
+      "overall": {
+        "absolute_error_cents": 6631958,
+        "mae_cents": 221065.27,
+        "observations": 30,
+        "wape_percent": 35.9884
+      }
+    },
+    "seasonal_naive": {
+      "by_step": [
+        {
+          "absolute_error_cents": 1201769,
+          "mae_cents": 120176.9,
+          "observations": 10,
+          "step": 1,
+          "wape_percent": 22.1263
+        },
+        {
+          "absolute_error_cents": 1459961,
+          "mae_cents": 145996.1,
+          "observations": 10,
+          "step": 2,
+          "wape_percent": 23.9024
+        },
+        {
+          "absolute_error_cents": 1290539,
+          "mae_cents": 129053.9,
+          "observations": 10,
+          "step": 3,
+          "wape_percent": 18.7344
+        }
+      ],
+      "overall": {
+        "absolute_error_cents": 3952269,
+        "mae_cents": 131742.3,
+        "observations": 30,
+        "wape_percent": 21.447
+      }
+    }
+  },
+  "min_train_months": 12,
+  "origins": 10,
+  "schema_version": 1,
+  "source_sha256": "1a75fad2d8c5fe2c4ab76189d122347786237ebcda0f5869ff1c078eb6a527dd",
+  "synthetic_only": true
+}

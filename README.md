@@ -162,3 +162,29 @@ trend. Only complete months at or before the cutoff are supplied to the
 models. Trend forecasts are rounded to nearest cent (ties to even) and
 clamped at zero. This is a synthetic research exercise, not a real
 business prediction. See [forecast assumptions](docs/forecast.md).
+
+## Patch 08 — Rolling-origin forecast evaluation
+
+```sh
+python -m datapulse backtest artifacts/retail.sqlite --horizon 3 --min-train 12
+```
+
+Each origin trains on an expanding chronological prefix and predicts
+the next complete months, then compares with observed fictional revenue.
+The output includes all predictions and actuals and per-horizon and
+pooled MAE/WAPE for each baseline. Overlapping target months are separate
+forecast-origin/step observations, not independent samples.
+[Reproducible benchmark](docs/media/example-backtest.json) ·
+[Evaluation details](docs/forecast.md).
+
+### Real dashboard captures
+
+![Dashboard running in Chromium on the seeded fictional warehouse](docs/media/dashboard-overview.jpg)
+
+[Mobile view](docs/media/dashboard-mobile.jpg) ·
+[Channel drill-down](docs/media/dashboard-drilldown.jpg) ·
+[Recorded browser walkthrough (MP4, 5 seconds)](docs/media/dashboard-walkthrough.mp4)
+
+The images and video are real browser captures from the passing
+[Patch 06 walkthrough](https://github.com/mawaz-dev/DataPulse-Analytics/actions/runs/50385043709)
+(seed 2026, 1,200 fictional transaction lines), not mockups.
