@@ -116,6 +116,6 @@ async function refresh(){
   finally{if(activeRequest===controller){byId("apply").disabled=false;results.setAttribute("aria-busy","false");}}
 }
 form.addEventListener("submit",e=>{e.preventDefault();refresh();});
-byId("reset").addEventListener("click",()=>{form.reset();form.elements.start.value=options.start;form.elements.end.value=options.end;refresh();});
+byId("reset").addEventListener("click",()=>{HTMLFormElement.prototype.reset.call(form);form.elements.start.value=options.start;form.elements.end.value=options.end;refresh();});
 new ResizeObserver(drawChart).observe(byId("chart"));
 (async()=>{try{fillOptions(await get("/api/options"));await refresh();}catch(e){setStatus("Unable to connect: "+e.message,true);}})();
