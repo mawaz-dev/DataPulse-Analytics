@@ -1,0 +1,29 @@
+name: DataPulse browser walkthrough
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite
+          coverage: none
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/dashboard_walkthrough.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datapulse-dashboard-walkthrough
+          path: artifacts/dashboard-walkthrough/
+          if-no-files-found: error

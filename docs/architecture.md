@@ -20,6 +20,8 @@ Seed + row count -> versioned generator -> canonical CSV + manifest
                              KPIs + JSON/CSV + measured chart
                                              |
                                read-only PHP analytics API
+                                             |
+                      responsive dashboard + accessible data table
 ```
 
 Planned interfaces keep raw synthetic data, normalized SQLite facts and
