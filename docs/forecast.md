@@ -17,3 +17,20 @@ prediction month labels. It deliberately does not contain held-out
 actuals or accuracy claims; a later rolling-origin evaluation quantifies
 errors on the fictional series. A forecast beyond the fictional dataset
 period is a model extrapolation, not an observed transaction value.
+
+## Expanding-window backtest
+
+An origin consists of the first N complete months; a forecast is made
+for 1 through H months ahead without fitting on any of those months.
+The origin advances one month and repeats until H observed months are
+available. The default 24-month dataset, 12 initial training months and
+3-month horizon give 10 origins / 30 forecast-step observations.
+
+MAE (mean absolute error) is the total absolute prediction error divided
+by the number of evaluated observations, rounded to hundredths of a
+cent. WAPE is absolute-error sum divided by actual-revenue sum times
+100, rounded to four decimal places; null denotes zero actual sum.
+Separate step-level summaries preserve the difference between horizons.
+All errors are descriptive on synthetic data; no model-selection
+adjustment, independent test dataset, confidence interval, or
+generalization claim is provided.

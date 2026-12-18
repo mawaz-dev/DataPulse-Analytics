@@ -46,3 +46,5 @@ jobs:
           if-no-files-found: error
       - run: python -m datapulse forecast artifacts/retail.sqlite --cutoff 2025-06 --horizon 3 > artifacts/forecast.json
       - run: cmp artifacts/forecast.json docs/media/example-forecast.json
+      - run: python -m datapulse backtest artifacts/retail.sqlite --horizon 3 --min-train 12 > artifacts/backtest.json
+      - run: cmp artifacts/backtest.json docs/media/example-backtest.json
