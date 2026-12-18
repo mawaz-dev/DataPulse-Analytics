@@ -1,0 +1,23 @@
+name: DataPulse PHP API
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite
+          coverage: none
+      - run: find web -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: DP_REQUIRE_PHP=1 python -m unittest discover -s tests -p 'test_api.py' -v

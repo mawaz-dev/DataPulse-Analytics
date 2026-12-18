@@ -18,6 +18,8 @@ Seed + row count -> versioned generator -> canonical CSV + manifest
                       validated SQL filters + independent Python aggregation
                                              |
                              KPIs + JSON/CSV + measured chart
+                                             |
+                               read-only PHP analytics API
 ```
 
 Planned interfaces keep raw synthetic data, normalized SQLite facts and

@@ -1,0 +1,51 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/lib/analytics.php';
+
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+header("Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+header('Referrer-Policy: no-referrer');
+
+function json_response(int $status, array $body): never {
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+$port = getenv('DP_PORT') ?: '8766';
+$host = $_SERVER['HTTP_HOST'] ?? '';
+if (!in_array($host, ["127.0.0.1:$port", "localhost:$port"], true)) {
+    json_response(403, ['error'=>'Loopback Host required']);
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
+    header('Allow: GET');
+    json_response(405, ['error'=>'Only GET is supported']);
+}
+$uri = $_SERVER['REQUEST_URI'] ?? '';
+[$path, $query] = array_pad(explode('?', $uri, 2), 2, '');
+if (strlen($uri) > 600 || !preg_match('~^/[a-zA-Z0-9/_-]*$~D', $path)) {
+    json_response(400, ['error'=>'Invalid request target']);
+}
+if ($path === '/' && $query === '') {
+    header('Content-Type: text/plain; charset=utf-8');
+    echo "DataPulse Analytics — local synthetic research API\n";
+    exit;
+}
+if (!in_array($path, ['/api/health','/api/options','/api/report'], true)) {
+    json_response(404, ['error'=>'Not found']);
+}
+try {
+    if ($path !== '/api/report' && $query !== '') { throw new InvalidArgumentException('No query expected'); }
+    $db = open_warehouse(getenv('DP_DB') ?: '');
+    if ($path === '/api/health') { json_response(200, ['healthy'=>true] + provenance($db)); }
+    if ($path === '/api/options') {
+        json_response(200, ['start'=>START,'end'=>END,'dimensions'=>DIMENSIONS] + provenance($db));
+    }
+    json_response(200, report($db, filters($query)));
+} catch (InvalidArgumentException $err) {
+    json_response(400, ['error'=>$err->getMessage()]);
+} catch (Throwable $err) {
+    error_log('DataPulse API request failed: ' . get_class($err));
+    json_response(503, ['error'=>'Warehouse or analytics unavailable']);
+}

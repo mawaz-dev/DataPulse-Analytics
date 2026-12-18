@@ -98,3 +98,25 @@ python scripts/plot_monthly.py artifacts/plot.sqlite --output artifacts/monthly-
 [Machine-readable example report](docs/media/example-report.json) ·
 [Example monthly CSV](docs/media/example-monthly.csv) ·
 [Analytics definitions and filter guide](docs/analytics.md).
+
+## Patch 04 — Read-only PHP API
+
+Install 64-bit PHP 8.3+ with PDO_SQLite in addition to Python 3.12.
+Generate/import a fictional dataset as above, then run:
+
+```sh
+python scripts/serve.py artifacts/retail.sqlite
+```
+
+The launcher verifies the database and starts the server on loopback.
+Open http://127.0.0.1:8766/api/health or
+http://127.0.0.1:8766/api/report. Example filtered request:
+
+```sh
+curl "http://127.0.0.1:8766/api/report?start=2025-01-01&end=2025-12-31&category=Home&channel=online"
+DP_REQUIRE_PHP=1 python -m unittest discover -s tests -p 'test_api.py' -v
+```
+
+The server accepts GET only, strict known filters and loopback Host
+values. SQL values use bound parameters and the SQLite connection is
+read-only. Stop with Ctrl+C. See [API contract](docs/api.md).
