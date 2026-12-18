@@ -189,6 +189,11 @@ def read_verified(directory):
     if files[0].stat().st_size > 100_000 or files[1].stat().st_size > MAX_BYTES:
         raise ValueError("Dataset file size exceeds limit")
     encoded, raw = (p.read_bytes() for p in files)
+    return verify_bytes(raw, encoded)
+
+
+def verify_bytes(raw, encoded):
+    """Validate and reproduce an in-memory canonical dataset and manifest."""
     try:
         info = json.loads(encoded)
         if type(info) is not dict or type(info["seed"]) is not int or type(info["rows"]) is not int:
