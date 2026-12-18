@@ -120,3 +120,24 @@ DP_REQUIRE_PHP=1 python -m unittest discover -s tests -p 'test_api.py' -v
 The server accepts GET only, strict known filters and loopback Host
 values. SQL values use bound parameters and the SQLite connection is
 read-only. Stop with Ctrl+C. See [API contract](docs/api.md).
+
+## Patch 05 — Responsive web dashboard
+
+Launch the verified local application using `python scripts/serve.py artifacts/retail.sqlite`
+and open http://127.0.0.1:8766/. The dashboard displays exact KPIs,
+monthly revenue/profit, category shares and an accessible monthly data
+table. Apply filters or reset the view; the dashboard uses the same bound
+API queries as the CLI. All data are fictional.
+
+Run the browser walkthrough and generate real screenshot/video evidence:
+
+```sh
+python -m pip install playwright==1.51.0
+python -m playwright install chromium
+python scripts/dashboard_walkthrough.py
+```
+
+The walkthrough verifies desktop and mobile layouts, filtered and reset
+totals against the independent Python reference and checks for browser
+errors. It stores the actual browser captures in
+`artifacts/dashboard-walkthrough/`; GitHub Actions uploads the same evidence.

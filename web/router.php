@@ -24,12 +24,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
 }
 $uri = $_SERVER['REQUEST_URI'] ?? '';
 [$path, $query] = array_pad(explode('?', $uri, 2), 2, '');
-if (strlen($uri) > 600 || !preg_match('~^/[a-zA-Z0-9/_-]*$~D', $path)) {
+if (strlen($uri) > 600 || !preg_match('~^/[a-zA-Z0-9/_.-]*$~D', $path)) {
     json_response(400, ['error'=>'Invalid request target']);
 }
-if ($path === '/' && $query === '') {
-    header('Content-Type: text/plain; charset=utf-8');
-    echo "DataPulse Analytics — local synthetic research API\n";
+$assets = ['/' => ['index.html','text/html'], '/style.css'=>['style.css','text/css'],
+           '/app.js'=>['app.js','text/javascript']];
+if (array_key_exists($path, $assets)) {
+    if ($query !== '') { json_response(400, ['error'=>'No query expected']); }
+    [$file, $mime] = $assets[$path];
+    header("Content-Type: $mime; charset=utf-8");
+    readfile(__DIR__ . '/public/' . $file);
     exit;
 }
 if (!in_array($path, ['/api/health','/api/options','/api/report'], true)) {
