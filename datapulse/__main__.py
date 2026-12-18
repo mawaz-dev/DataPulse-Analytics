@@ -26,6 +26,10 @@ def main(argv=None):
     for key in ("store-id", "region", "product-id", "category", "channel"):
         analytics.add_argument("--" + key)
     analytics.add_argument("--output", help="Write JSON and monthly CSV to a fresh directory")
+    prediction = commands.add_parser("forecast", help="Fit chronological monthly revenue baselines")
+    prediction.add_argument("database")
+    prediction.add_argument("--cutoff", default="2025-06")
+    prediction.add_argument("--horizon", type=int, default=3)
     args = p.parse_args(argv)
     try:
         if args.command == "generate":
@@ -38,6 +42,9 @@ def main(argv=None):
         elif args.command == "audit-db":
             from datapulse.database import audit_database
             result = audit_database(args.database)
+        elif args.command == "forecast":
+            from datapulse.forecast import forecast
+            result = forecast(args.database, args.cutoff, args.horizon)
         else:
             from datapulse.analytics import Filters, report, export_report
             filters = Filters(start=args.start, end=args.end, store_id=args.store_id,

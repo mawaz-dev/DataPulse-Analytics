@@ -44,3 +44,5 @@ jobs:
           name: datapulse-analytics-report
           path: artifacts/report/
           if-no-files-found: error
+      - run: python -m datapulse forecast artifacts/retail.sqlite --cutoff 2025-06 --horizon 3 > artifacts/forecast.json
+      - run: cmp artifacts/forecast.json docs/media/example-forecast.json

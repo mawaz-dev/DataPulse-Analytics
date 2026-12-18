@@ -8,7 +8,8 @@
 - Patch 04: local PHP 8.3+ PDO_SQLite read-only API, strict query and Host validation, bound SQL, exact parity against the Python reference and HTTP integration tests.
 - Patch 05: responsive HTML/CSS dashboard, accessible KPI and monthly views, interactive JavaScript filters and chart, real Chromium desktop/mobile walkthrough and screenshot/video capture.
 - Patch 06: five interactive breakdown dimensions, group-to-filter drill-down, filtered CSV attachment and independent API/browser export checks.
-- Next: time-aware forecast baseline.
+- Patch 07: monthly chronological forecast baseline using last value, seasonal naive and exact rational least-squares trend; complete-month cutoff, no later training observations, deterministic tests and CLI.
+- Next: rolling-origin backtesting.
 
 Only fictional transaction data is supported. No customer or payment
 details or real business claims.
