@@ -188,3 +188,20 @@ forecast-origin/step observations, not independent samples.
 The images and video are real browser captures from the passing
 [Patch 06 walkthrough](https://github.com/mawaz-dev/DataPulse-Analytics/actions/runs/50385043709)
 (seed 2026, 1,200 fictional transaction lines), not mockups.
+
+## Patch 09 — Robust anomaly screening
+
+```sh
+python -m datapulse anomalies artifacts/retail.sqlite --window 6 --floor-cents 10000
+```
+
+The screen compares monthly net revenue against the previous six complete
+months, using their median and median absolute deviation (MAD). A minimum
+threshold avoids treating trivial differences or zero MAD as automatic
+signals. The report includes all months, warmup status, the baseline,
+threshold, deviation and high/low/within classification.
+[Method and limits](docs/anomalies.md) ·
+[Verified synthetic example](docs/media/example-anomalies.json).
+
+Anomaly flags describe deviations, not fraud, security incidents, proven
+business problems or a statistical guarantee.

@@ -48,3 +48,5 @@ jobs:
       - run: cmp artifacts/forecast.json docs/media/example-forecast.json
       - run: python -m datapulse backtest artifacts/retail.sqlite --horizon 3 --min-train 12 > artifacts/backtest.json
       - run: cmp artifacts/backtest.json docs/media/example-backtest.json
+      - run: python -m datapulse anomalies artifacts/retail.sqlite --window 6 --floor-cents 10000 > artifacts/anomalies.json
+      - run: cmp artifacts/anomalies.json docs/media/example-anomalies.json

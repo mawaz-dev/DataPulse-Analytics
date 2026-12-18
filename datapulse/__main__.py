@@ -34,6 +34,10 @@ def main(argv=None):
     evaluation.add_argument("database")
     evaluation.add_argument("--horizon", type=int, default=3)
     evaluation.add_argument("--min-train", type=int, default=12)
+    screening = commands.add_parser("anomalies", help="Screen monthly revenue against trailing robust baselines")
+    screening.add_argument("database")
+    screening.add_argument("--window", type=int, default=6)
+    screening.add_argument("--floor-cents", type=int, default=10000)
     args = p.parse_args(argv)
     try:
         if args.command == "generate":
@@ -52,6 +56,9 @@ def main(argv=None):
         elif args.command == "backtest":
             from datapulse.backtest import backtest
             result = backtest(args.database, args.horizon, args.min_train)
+        elif args.command == "anomalies":
+            from datapulse.anomalies import anomalies
+            result = anomalies(args.database, args.window, args.floor_cents)
         else:
             from datapulse.analytics import Filters, report, export_report
             filters = Filters(start=args.start, end=args.end, store_id=args.store_id,

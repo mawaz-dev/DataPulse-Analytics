@@ -1,0 +1,232 @@
+{
+  "counts": {
+    "high": 4,
+    "insufficient_history": 6,
+    "low": 0,
+    "within": 14
+  },
+  "floor_cents": 10000,
+  "metric": "net_revenue_cents",
+  "months": [
+    {
+      "baseline_cents": null,
+      "deviation_cents": null,
+      "mad_cents": null,
+      "month": "2024-01",
+      "observed_cents": 634831,
+      "status": "insufficient_history",
+      "threshold_cents": null
+    },
+    {
+      "baseline_cents": null,
+      "deviation_cents": null,
+      "mad_cents": null,
+      "month": "2024-02",
+      "observed_cents": 637640,
+      "status": "insufficient_history",
+      "threshold_cents": null
+    },
+    {
+      "baseline_cents": null,
+      "deviation_cents": null,
+      "mad_cents": null,
+      "month": "2024-03",
+      "observed_cents": 596129,
+      "status": "insufficient_history",
+      "threshold_cents": null
+    },
+    {
+      "baseline_cents": null,
+      "deviation_cents": null,
+      "mad_cents": null,
+      "month": "2024-04",
+      "observed_cents": 554480,
+      "status": "insufficient_history",
+      "threshold_cents": null
+    },
+    {
+      "baseline_cents": null,
+      "deviation_cents": null,
+      "mad_cents": null,
+      "month": "2024-05",
+      "observed_cents": 752213,
+      "status": "insufficient_history",
+      "threshold_cents": null
+    },
+    {
+      "baseline_cents": null,
+      "deviation_cents": null,
+      "mad_cents": null,
+      "month": "2024-06",
+      "observed_cents": 641598,
+      "status": "insufficient_history",
+      "threshold_cents": null
+    },
+    {
+      "baseline_cents": 636235.5,
+      "deviation_cents": 82393.5,
+      "mad_cents": 22734.5,
+      "month": "2024-07",
+      "observed_cents": 718629,
+      "status": "within",
+      "threshold_cents": 101118.5091
+    },
+    {
+      "baseline_cents": 639619.0,
+      "deviation_cents": -56991.0,
+      "mad_cents": 61250.0,
+      "month": "2024-08",
+      "observed_cents": 582628,
+      "status": "within",
+      "threshold_cents": 272427.75
+    },
+    {
+      "baseline_cents": 618863.5,
+      "deviation_cents": -26536.5,
+      "mad_cents": 50309.5,
+      "month": "2024-09",
+      "observed_cents": 592327,
+      "status": "within",
+      "threshold_cents": 223766.5941
+    },
+    {
+      "baseline_cents": 616962.5,
+      "deviation_cents": -96030.5,
+      "mad_cents": 48408.5,
+      "month": "2024-10",
+      "observed_cents": 520932,
+      "status": "within",
+      "threshold_cents": 215311.3263
+    },
+    {
+      "baseline_cents": 616962.5,
+      "deviation_cents": 411908.5,
+      "mad_cents": 65182.5,
+      "month": "2024-11",
+      "observed_cents": 1028871,
+      "status": "high",
+      "threshold_cents": 289918.7235
+    },
+    {
+      "baseline_cents": 616962.5,
+      "deviation_cents": 471259.5,
+      "mad_cents": 65182.5,
+      "month": "2024-12",
+      "observed_cents": 1088222,
+      "status": "high",
+      "threshold_cents": 289918.7235
+    },
+    {
+      "baseline_cents": 655478.0,
+      "deviation_cents": -32836.0,
+      "mad_cents": 103698.0,
+      "month": "2025-01",
+      "observed_cents": 622642,
+      "status": "within",
+      "threshold_cents": 461227.9644
+    },
+    {
+      "baseline_cents": 607484.5,
+      "deviation_cents": -219564.5,
+      "mad_cents": 55704.5,
+      "month": "2025-02",
+      "observed_cents": 387920,
+      "status": "within",
+      "threshold_cents": 247762.4751
+    },
+    {
+      "baseline_cents": 607484.5,
+      "deviation_cents": -71183.5,
+      "mad_cents": 153058.5,
+      "month": "2025-03",
+      "observed_cents": 536301,
+      "status": "within",
+      "threshold_cents": 680773.5963
+    },
+    {
+      "baseline_cents": 579471.5,
+      "deviation_cents": -7861.5,
+      "mad_cents": 125045.5,
+      "month": "2025-04",
+      "observed_cents": 571610,
+      "status": "within",
+      "threshold_cents": 556177.3749
+    },
+    {
+      "baseline_cents": 597126.0,
+      "deviation_cents": -86649.0,
+      "mad_cents": 135015.5,
+      "month": "2025-05",
+      "observed_cents": 510477,
+      "status": "within",
+      "threshold_cents": 600521.9409
+    },
+    {
+      "baseline_cents": 553955.5,
+      "deviation_cents": -87233.5,
+      "mad_cents": 56082.5,
+      "month": "2025-06",
+      "observed_cents": 466722,
+      "status": "within",
+      "threshold_cents": 249443.7435
+    },
+    {
+      "baseline_cents": 523389.0,
+      "deviation_cents": 81629.0,
+      "mad_cents": 52444.0,
+      "month": "2025-07",
+      "observed_cents": 605018,
+      "status": "within",
+      "threshold_cents": 233260.4232
+    },
+    {
+      "baseline_cents": 523389.0,
+      "deviation_cents": 184114.0,
+      "mad_cents": 52444.0,
+      "month": "2025-08",
+      "observed_cents": 707503,
+      "status": "within",
+      "threshold_cents": 233260.4232
+    },
+    {
+      "baseline_cents": 553955.5,
+      "deviation_cents": -110550.5,
+      "mad_cents": 47270.5,
+      "month": "2025-09",
+      "observed_cents": 443405,
+      "status": "within",
+      "threshold_cents": 210249.7299
+    },
+    {
+      "baseline_cents": 541043.5,
+      "deviation_cents": 38770.5,
+      "mad_cents": 69148.0,
+      "month": "2025-10",
+      "observed_cents": 579814,
+      "status": "within",
+      "threshold_cents": 307556.4744
+    },
+    {
+      "baseline_cents": 545145.5,
+      "deviation_cents": 754106.5,
+      "mad_cents": 69148.0,
+      "month": "2025-11",
+      "observed_cents": 1299252,
+      "status": "high",
+      "threshold_cents": 307556.4744
+    },
+    {
+      "baseline_cents": 592416.0,
+      "deviation_cents": 576104.0,
+      "mad_cents": 120390.5,
+      "month": "2025-12",
+      "observed_cents": 1168520,
+      "status": "high",
+      "threshold_cents": 535472.8659
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": "1a75fad2d8c5fe2c4ab76189d122347786237ebcda0f5869ff1c078eb6a527dd",
+  "synthetic_only": true,
+  "window_months": 6
+}
