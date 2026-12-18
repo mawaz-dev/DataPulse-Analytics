@@ -33,3 +33,9 @@ Errors are structured JSON (400 invalid filters, 403 invalid Host,
 No authentication, TLS, network deployment or real commerce is provided.
 The CI API job installs PHP with SQLite and requires actual HTTP parity
 tests; local Python-only checks can skip those tests if PHP is absent.
+
+`GET /api/export` accepts the same validated filters as `/api/report`.
+The attachment is a monthly CSV in canonical column order, with integer
+cents, basis points and unit counts; undefined ratios are empty. It
+contains only canonical month labels and numeric metrics. The response
+is computed from the same filtered, read-only report.

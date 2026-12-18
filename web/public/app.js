@@ -42,12 +42,16 @@ function populateMetrics(kpi) {
 }
 function renderCategories(report) {
   const container=byId("categories"); container.replaceChildren();
-  const rows=report.breakdowns.category.slice().sort((a,b)=>b.net_revenue_cents-a.net_revenue_cents);
-  if (!rows.length) { const p=document.createElement("p"); p.textContent="No matching category sales."; container.append(p); }
+  const dimension=byId("dimension").value;
+  const rows=report.breakdowns[dimension].slice().sort((a,b)=>b.net_revenue_cents-a.net_revenue_cents);
+  if (!rows.length) { const p=document.createElement("p"); p.textContent="No matching sales."; container.append(p); }
   for (const row of rows) {
     const group=document.createElement("div");group.className="category-row";
     const label=document.createElement("div");label.className="category-label";
-    const name=document.createElement("strong");name.textContent=row.value;
+    const name=document.createElement("button");name.type="button";name.className="drill";name.textContent=row.value;name.setAttribute("aria-label","Filter "+dimension+" to "+row.value);name.addEventListener("click",()=>{
+      for(const [key,value] of Object.entries(report.filters))form.elements.namedItem(key).value=value??"";
+      form.elements.namedItem(dimension).value=row.value;refresh();
+    });
     const value=document.createElement("span");value.textContent=money(row.net_revenue_cents);
     label.append(name,value);
     const progress=document.createElement("progress");progress.max=1;
@@ -55,7 +59,7 @@ function renderCategories(report) {
     progress.value=share; progress.setAttribute("aria-label",row.value+" revenue share "+(share*100).toFixed(1)+"%");
     group.append(label,progress);container.append(group);
   }
-  setText("category-note", rows.length ? "Categories reflect the active date and dimension filters." : "Change filters to explore other records.");
+  setText("category-note", rows.length ? "Select a group to apply it as a filter." : "Change filters to explore other records.");
 }
 function renderTable(rows) {
   const tbody=byId("monthly");tbody.replaceChildren();
@@ -74,7 +78,7 @@ function drawChart(){
   if(box.width<10 || box.height<10)return;
   canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);
   const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
-  const W=box.width,H=box.height, L=60,R=15,T=16,B=34,w=W-L-R,h=H-T-B;
+  const W=box.width,H=box.height, L=60,R=32,T=16,B=34,w=W-L-R,h=H-T-B;
   const rows=currentReport.monthly;
   const values=rows.flatMap(r=>[r.net_revenue_cents,r.gross_profit_cents]);
   const max=Math.max(0,...values),min=Math.min(0,...values);
@@ -99,6 +103,8 @@ function drawChart(){
 function showReport(data){
   currentReport=data;populateMetrics(data.kpis);renderCategories(data);renderTable(data.monthly);
   setText("range",data.filters.start+" to "+data.filters.end);
+  const exportQuery=new URLSearchParams(Object.entries(data.filters).filter(([,value])=>value!==null));
+  byId("export").href="/api/export?"+exportQuery;
   setText("provenance","Verified synthetic source | SHA-256 "+data.source_sha256+" | Currency: USD cents | No real business or customer data.");
   results.hidden=false;drawChart();
 }
@@ -115,7 +121,8 @@ async function refresh(){
   }catch(e){if(e.name!=="AbortError" && activeRequest===controller){results.hidden=true;setStatus("Unable to load analytics: "+e.message,true);}}
   finally{if(activeRequest===controller){byId("apply").disabled=false;results.setAttribute("aria-busy","false");}}
 }
+byId("dimension").addEventListener("change",()=>{if(currentReport)renderCategories(currentReport);});
 form.addEventListener("submit",e=>{e.preventDefault();refresh();});
-byId("reset").addEventListener("click",()=>{HTMLFormElement.prototype.reset.call(form);form.elements.start.value=options.start;form.elements.end.value=options.end;refresh();});
+byId("reset").addEventListener("click",()=>{HTMLFormElement.prototype.reset.call(form);byId("dimension").value="category";form.elements.start.value=options.start;form.elements.end.value=options.end;refresh();});
 new ResizeObserver(drawChart).observe(byId("chart"));
 (async()=>{try{fillOptions(await get("/api/options"));await refresh();}catch(e){setStatus("Unable to connect: "+e.message,true);}})();

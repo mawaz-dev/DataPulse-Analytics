@@ -141,3 +141,11 @@ The walkthrough verifies desktop and mobile layouts, filtered and reset
 totals against the independent Python reference and checks for browser
 errors. It stores the actual browser captures in
 `artifacts/dashboard-walkthrough/`; GitHub Actions uploads the same evidence.
+
+## Patch 06 — Drill down and export
+
+Choose a breakdown dimension (category, product, store, region or
+channel), then select a group to set its filter. The CSV download
+reflects the last successfully loaded report, not unapplied form fields.
+CSV columns use exact integer cents, units and basis points, and missing
+ratios are blank. The browser test downloads and reconciles the export.

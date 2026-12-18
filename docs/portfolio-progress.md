@@ -7,7 +7,8 @@
 - Patch 03: validated bound date and dimension filters, independent SQL/Python reconciliation, exact KPIs and basis-point ratios, 24-month zero-filled time series, five breakdowns, deterministic JSON/CSV and a genuine measured chart.
 - Patch 04: local PHP 8.3+ PDO_SQLite read-only API, strict query and Host validation, bound SQL, exact parity against the Python reference and HTTP integration tests.
 - Patch 05: responsive HTML/CSS dashboard, accessible KPI and monthly views, interactive JavaScript filters and chart, real Chromium desktop/mobile walkthrough and screenshot/video capture.
-- Next: dimensional drill-down and CSV export.
+- Patch 06: five interactive breakdown dimensions, group-to-filter drill-down, filtered CSV attachment and independent API/browser export checks.
+- Next: time-aware forecast baseline.
 
 Only fictional transaction data is supported. No customer or payment
 details or real business claims.
