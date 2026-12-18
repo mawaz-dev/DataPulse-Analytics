@@ -38,13 +38,13 @@
         <canvas id="chart" role="img" aria-label="Monthly net revenue and gross profit. Exact values are in the monthly table.">Monthly values appear below.</canvas>
       </section>
       <section class="panel breakdown" aria-labelledby="category-title">
-        <div class="section-heading"><div><h2 id="category-title">Revenue by category</h2><p>Share of the filtered net revenue</p></div></div>
+        <div class="section-heading"><div><h2 id="category-title">Revenue breakdown</h2><p>Share of the filtered net revenue</p></div><label>Group by<select id="dimension"><option value="category">Category</option><option value="product_id">Product</option><option value="store_id">Store</option><option value="region">Region</option><option value="channel">Channel</option></select></label></div>
         <div id="categories"></div>
         <p class="subtle footnote" id="category-note"></p>
       </section>
     </div>
     <section class="panel" aria-labelledby="monthly-title">
-      <div class="section-heading"><div><h2 id="monthly-title">Monthly detail</h2><p>Every selected calendar month, including zero-activity months.</p></div></div>
+      <div class="section-heading"><div><h2 id="monthly-title">Monthly detail</h2><p>Every selected calendar month, including zero-activity months.</p></div><a id="export" class="download" download="datapulse-monthly.csv" href="/api/export">Download CSV</a></div>
       <div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Month</th><th scope="col">Sales lines</th><th scope="col">Net units</th><th scope="col">Net revenue</th><th scope="col">Gross profit</th><th scope="col">Return rate</th><th scope="col">Gross margin</th></tr></thead><tbody id="monthly"></tbody></table></div>
     </section>
     <footer id="provenance"></footer>

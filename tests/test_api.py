@@ -104,3 +104,22 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.request("/api/unknown")[0], 404)
         self.assertEqual(self.request("/%2e%2e/manifest.json")[0], 400)
         self.assertEqual(self.request("/api/report")[1]["kpis"]["sales_lines"], 120)
+
+    def test_filtered_csv_export(self):
+        import csv
+        params = Filters(start="2025-01-01", category="Home")
+        q = urlencode({k:v for k,v in vars(params).items() if v is not None})
+        conn = HTTPConnection("127.0.0.1", self.port, timeout=4)
+        try:
+            conn.request("GET", "/api/export?" + q)
+            response = conn.getresponse()
+            self.assertEqual(response.status, 200)
+            self.assertIn("text/csv", response.getheader("Content-Type"))
+            self.assertIn("datapulse-monthly.csv", response.getheader("Content-Disposition"))
+            actual = list(csv.DictReader(response.read().decode().splitlines()))
+            expected = [{k: "" if v is None else str(v) for k,v in row.items()}
+                        for row in report(self.db, params)["monthly"]]
+            self.assertEqual(actual, expected)
+        finally:
+            conn.close()
+        self.assertEqual(self.request("/api/export?x=1")[0], 400)

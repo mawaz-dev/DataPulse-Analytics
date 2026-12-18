@@ -36,17 +36,32 @@ if (array_key_exists($path, $assets)) {
     readfile(__DIR__ . '/public/' . $file);
     exit;
 }
-if (!in_array($path, ['/api/health','/api/options','/api/report'], true)) {
+if (!in_array($path, ['/api/health','/api/options','/api/report','/api/export'], true)) {
     json_response(404, ['error'=>'Not found']);
 }
 try {
-    if ($path !== '/api/report' && $query !== '') { throw new InvalidArgumentException('No query expected'); }
+    if (!in_array($path, ['/api/report','/api/export'], true) && $query !== '') { throw new InvalidArgumentException('No query expected'); }
     $db = open_warehouse(getenv('DP_DB') ?: '');
     if ($path === '/api/health') { json_response(200, ['healthy'=>true] + provenance($db)); }
     if ($path === '/api/options') {
         json_response(200, ['start'=>START,'end'=>END,'dimensions'=>DIMENSIONS] + provenance($db));
     }
-    json_response(200, report($db, filters($query)));
+    $data = report($db, filters($query));
+    if ($path === '/api/export') {
+        $fields = ['month', ...ADDITIVE, 'return_rate_bps', 'gross_margin_bps'];
+        $csv = fopen('php://temp', 'w+');
+        fputcsv($csv, $fields, ',', '"', '', "\n");
+        foreach ($data['monthly'] as $row) {
+            fputcsv($csv, array_map(fn($field) => $row[$field], $fields), ',', '"', '', "\n");
+        }
+        rewind($csv);
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="datapulse-monthly.csv"');
+        fpassthru($csv);
+        fclose($csv);
+        exit;
+    }
+    json_response(200, $data);
 } catch (InvalidArgumentException $err) {
     json_response(400, ['error'=>$err->getMessage()]);
 } catch (Throwable $err) {

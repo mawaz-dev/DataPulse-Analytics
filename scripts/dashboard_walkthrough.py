@@ -76,6 +76,19 @@ def main():
             page.locator("#reset").click()
             expect(page.locator("#revenue")).to_have_text(dollars(base["kpis"]["net_revenue_cents"]))
             expect(page.locator("#monthly tr")).to_have_count(24)
+            page.locator("#dimension").select_option("channel")
+            expect(page.locator("#categories .category-row")).to_have_count(2)
+            page.get_by_role("button", name="Filter channel to online").click()
+            online = report(db, Filters(channel="online"))
+            expect(page.locator("#revenue")).to_have_text(dollars(online["kpis"]["net_revenue_cents"]))
+            with page.expect_download() as event:
+                page.locator("#export").click()
+            downloaded = event.value
+            import csv
+            actual = list(csv.DictReader(downloaded.path().read_text().splitlines()))
+            expected = [{k: "" if v is None else str(v) for k,v in row.items()} for row in online["monthly"]]
+            assert actual == expected
+            page.screenshot(path=out/"drilldown.jpg", type="jpeg", quality=75)
             page.wait_for_timeout(1300)
             assert not errors, errors
             video = page.video
