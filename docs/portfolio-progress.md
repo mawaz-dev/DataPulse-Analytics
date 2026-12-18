@@ -10,7 +10,8 @@
 - Patch 06: five interactive breakdown dimensions, group-to-filter drill-down, filtered CSV attachment and independent API/browser export checks.
 - Patch 07: monthly chronological forecast baseline using last value, seasonal naive and exact rational least-squares trend; complete-month cutoff, no later training observations, deterministic tests and CLI.
 - Patch 08: expanding-window rolling-origin evaluation, per-horizon and pooled MAE/WAPE, fold-level actuals and prediction evidence, deterministic tests and benchmark example. Added verified real dashboard captures and short walkthrough.
-- Next: robust past-only anomaly screening.
+- Patch 09: past-only monthly revenue anomaly screening with trailing median/MAD, explicit threshold floor and warmup, direction and evidence for each observation, test fixtures and synthetic example.
+- Next: reproducible reporting.
 
 Only fictional transaction data is supported. No customer or payment
 details or real business claims.
