@@ -28,4 +28,29 @@ A full-stack business analytics research project for reproducible retail analysi
 14. End-to-end research report and actual media.
 15. Audited final source release.
 
-Each milestone will land with runnable source, tests and documented limitations. Metrics will be defined in integer cents and units, using fictional data only. This initial README establishes the development scope; installation and executable examples will be added with the implementation.
+Each milestone will land with runnable source, tests and documented limitations. Metrics will be defined in integer cents and units, using fictional data only. The development milestones below include executable examples as they land.
+
+## Patch 01 — Seeded data and verified provenance
+
+Prerequisite: Python 3.12; no third-party packages are needed for the core
+pipeline. From the repository root:
+
+```sh
+python -m unittest discover -s tests -v
+python -m datapulse verify data/example
+python -m datapulse generate --seed 2026 --rows 1200 --output artifacts/dataset
+python -m datapulse verify artifacts/dataset
+```
+
+The generated directory contains `sales.csv` and `manifest.json`. Use a
+new output directory each time. Verification checks canonical encoding,
+row validity, duplicate IDs, exact SHA-256 and regeneration from the
+recorded seed and row count. The committed example has 120 fictional
+sales lines, 384 gross units, 20 returned units and 364 net units.
+All money uses integer USD cents. See the
+[data dictionary and accounting definitions](docs/dataset.md),
+[architecture](docs/architecture.md), and
+[development progress](docs/portfolio-progress.md).
+
+No real business outcomes or forecast performance are implied by the
+artificial seasonal quantity pattern.

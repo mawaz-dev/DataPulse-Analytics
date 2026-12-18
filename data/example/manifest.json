@@ -1,0 +1,19 @@
+{
+  "currency": "USD",
+  "period_end": "2025-12-31",
+  "period_start": "2024-01-01",
+  "rows": 120,
+  "schema_version": 1,
+  "seed": 42,
+  "sha256": "13a06a84dda63f78ff73cac4c439d00e1f6049eeaf9511455927f58de89bd474",
+  "summary": {
+    "gross_profit_cents": 807866,
+    "gross_units": 384,
+    "net_cost_cents": 647600,
+    "net_revenue_cents": 1455466,
+    "net_units": 364,
+    "returned_units": 20,
+    "sales_lines": 120
+  },
+  "synthetic_only": true
+}
