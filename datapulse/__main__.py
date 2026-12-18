@@ -19,6 +19,13 @@ def main(argv=None):
     load.add_argument("--database", required=True)
     audit = commands.add_parser("audit-db", help="Verify a normalized SQLite dataset")
     audit.add_argument("database")
+    analytics = commands.add_parser("analytics", help="Compute reconciled filtered KPIs")
+    analytics.add_argument("database")
+    analytics.add_argument("--start", default="2024-01-01")
+    analytics.add_argument("--end", default="2025-12-31")
+    for key in ("store-id", "region", "product-id", "category", "channel"):
+        analytics.add_argument("--" + key)
+    analytics.add_argument("--output", help="Write JSON and monthly CSV to a fresh directory")
     args = p.parse_args(argv)
     try:
         if args.command == "generate":
@@ -28,9 +35,17 @@ def main(argv=None):
         elif args.command == "import-db":
             from datapulse.database import import_dataset
             result = import_dataset(args.directory, args.database)
-        else:
+        elif args.command == "audit-db":
             from datapulse.database import audit_database
             result = audit_database(args.database)
+        else:
+            from datapulse.analytics import Filters, report, export_report
+            filters = Filters(start=args.start, end=args.end, store_id=args.store_id,
+                              region=args.region, product_id=args.product_id,
+                              category=args.category, channel=args.channel)
+            result = report(args.database, filters)
+            if args.output:
+                export_report(result, args.output)
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     except (ValueError, OSError, sqlite3.Error) as exc:
         p.error(str(exc))

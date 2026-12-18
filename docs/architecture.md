@@ -14,6 +14,10 @@ Seed + row count -> versioned generator -> canonical CSV + manifest
                          product + store + sales_fact + source_dataset
                                              |
                                audited sales_line_metrics view
+                                             |
+                      validated SQL filters + independent Python aggregation
+                                             |
+                             KPIs + JSON/CSV + measured chart
 ```
 
 Planned interfaces keep raw synthetic data, normalized SQLite facts and
