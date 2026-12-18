@@ -149,3 +149,16 @@ channel), then select a group to set its filter. The CSV download
 reflects the last successfully loaded report, not unapplied form fields.
 CSV columns use exact integer cents, units and basis points, and missing
 ratios are blank. The browser test downloads and reconciles the export.
+
+## Patch 07 — Time-aware forecast baselines
+
+```sh
+python -m datapulse forecast artifacts/retail.sqlite --cutoff 2025-06 --horizon 3
+```
+
+The three baseline methods forecast monthly net revenue in integer cents:
+last observation, same month one year earlier, and least-squares linear
+trend. Only complete months at or before the cutoff are supplied to the
+models. Trend forecasts are rounded to nearest cent (ties to even) and
+clamped at zero. This is a synthetic research exercise, not a real
+business prediction. See [forecast assumptions](docs/forecast.md).

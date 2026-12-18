@@ -1,0 +1,35 @@
+{
+  "horizon": 3,
+  "metric": "net_revenue_cents",
+  "models": [
+    "last_value",
+    "seasonal_naive",
+    "linear_trend"
+  ],
+  "predictions": [
+    {
+      "last_value": 466722,
+      "linear_trend": 581081,
+      "month": "2025-07",
+      "seasonal_naive": 718629
+    },
+    {
+      "last_value": 466722,
+      "linear_trend": 575322,
+      "month": "2025-08",
+      "seasonal_naive": 582628
+    },
+    {
+      "last_value": 466722,
+      "linear_trend": 569564,
+      "month": "2025-09",
+      "seasonal_naive": 592327
+    }
+  ],
+  "schema_version": 1,
+  "source_sha256": "1a75fad2d8c5fe2c4ab76189d122347786237ebcda0f5869ff1c078eb6a527dd",
+  "synthetic_only": true,
+  "training_cutoff": "2025-06",
+  "training_months": 18,
+  "training_start": "2024-01"
+}
