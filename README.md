@@ -69,3 +69,32 @@ in one transaction after audit. Repeating that import returns
 a fresh database path. Read-only audit reconstructs and replays the
 source from SQL facts and reconciles count, unit and cent totals.
 See [warehouse design and accounting](docs/warehouse.md).
+
+## Patch 03 — Reconciled KPI analytics and monthly trends
+
+```sh
+python -m datapulse analytics artifacts/retail.sqlite --output artifacts/report
+python -m datapulse analytics artifacts/retail.sqlite --start 2025-01-01 --end 2025-12-31 --category Home --channel online
+```
+
+Analytics returns exact integer-cent totals, additive dimensional
+breakdowns and every calendar month in the inclusive date range (zero
+filled if empty). Ratios use integer basis points, with null for zero
+denominators. Each SQL total and group is independently recalculated
+from verified base facts.
+
+Generate a larger fictional dataset and plot its measured monthly
+revenue and gross profit:
+
+```sh
+python -m pip install -r requirements-media.txt
+python -m datapulse generate --seed 2026 --rows 1200 --output artifacts/plot-data
+python -m datapulse import-db artifacts/plot-data --database artifacts/plot.sqlite
+python scripts/plot_monthly.py artifacts/plot.sqlite --output artifacts/monthly-revenue.png
+```
+
+![Actual monthly revenue and gross profit on a seeded 1,200-line fictional dataset](docs/media/monthly-revenue.png)
+
+[Machine-readable example report](docs/media/example-report.json) ·
+[Example monthly CSV](docs/media/example-monthly.csv) ·
+[Analytics definitions and filter guide](docs/analytics.md).
