@@ -38,24 +38,47 @@ if (array_key_exists($path, $assets)) {
     readfile(__DIR__ . '/public/' . $file);
     exit;
 }
-if (!in_array($path, ['/api/health','/api/options','/api/report','/api/export','/api/research'], true)) {
+if (!in_array($path, ['/api/health','/api/options','/api/report','/api/export','/api/research','/api/research/snapshot','/api/research/manifest'], true)) {
     json_response(404, ['error'=>'Not found']);
 }
 try {
     if (!in_array($path, ['/api/report','/api/export'], true) && $query !== '') { throw new InvalidArgumentException('No query expected'); }
     $db = open_warehouse(getenv('DP_DB') ?: '');
-    if ($path === '/api/research') {
+    if (in_array($path, ['/api/research','/api/research/snapshot','/api/research/manifest'], true)) {
         $payload = getenv('DP_RESEARCH_SNAPSHOT');
-        if ($payload === false || strlen($payload) > 100000) {
-            throw new RuntimeException('Missing or oversized research snapshot');
+        $manifest = getenv('DP_RESEARCH_MANIFEST');
+        if ($payload === false || $manifest === false ||
+            strlen($payload) > 100000 || strlen($manifest) > 4096) {
+            throw new RuntimeException('Missing or oversized research bundle');
         }
         $snapshot = json_decode($payload, true, 64, JSON_THROW_ON_ERROR);
+        $metadata = json_decode($manifest, true, 32, JSON_THROW_ON_ERROR);
+        $source = provenance($db)['source_sha256'];
+        $file = $metadata['files']['snapshot.json'] ?? [];
         if (($snapshot['synthetic_only'] ?? false) !== true ||
+            ($metadata['synthetic_only'] ?? false) !== true ||
             ($snapshot['schema_version'] ?? null) !== 1 ||
-            ($snapshot['source_sha256'] ?? '') !== provenance($db)['source_sha256']) {
-            throw new RuntimeException('Research source mismatch; restart the server');
+            ($metadata['schema_version'] ?? null) !== 1 ||
+            ($snapshot['source_sha256'] ?? '') !== $source ||
+            ($metadata['source_sha256'] ?? '') !== $source ||
+            ($snapshot['parameters'] ?? null) !== ($metadata['parameters'] ?? null) ||
+            ($file['bytes'] ?? null) !== strlen($payload) ||
+            !is_string($file['sha256'] ?? null) ||
+            !hash_equals(hash('sha256', $payload), $file['sha256'])) {
+            throw new RuntimeException('Research bundle mismatch; restart the server');
         }
-        json_response(200, $snapshot);
+        header('Content-Type: application/json; charset=utf-8');
+        if ($path === '/api/research/manifest') {
+            header('Content-Disposition: attachment; filename="manifest.json"');
+            echo $manifest;
+        } else {
+            if ($path === '/api/research/snapshot') {
+                header('Content-Disposition: attachment; filename="snapshot.json"');
+            }
+            // Send the original canonical bytes; JSON re-encoding changes the digest.
+            echo $payload;
+        }
+        exit;
     }
     if ($path === '/api/health') { json_response(200, ['healthy'=>true] + provenance($db)); }
     if ($path === '/api/options') {

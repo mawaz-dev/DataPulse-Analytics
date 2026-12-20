@@ -35,6 +35,11 @@
       <p id="anomaly-count" class="subtle" role="status"></p>
       <div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Month</th><th scope="col">Observed (USD)</th><th scope="col">Baseline (USD)</th><th scope="col">Threshold (USD)</th><th scope="col">Deviation (USD)</th><th scope="col">Status</th></tr></thead><tbody id="anomaly-rows"></tbody></table></div>
     </section>
+    <section class="panel research-panel" aria-labelledby="export-title">
+      <div class="section-heading"><div><h2 id="export-title">Reproduce this analysis</h2><p>Download both original JSON files into one fresh directory. Replay against the same synthetic database with the CLI.</p></div></div>
+      <div class="bundle-actions"><a class="download" href="/api/research/snapshot" download="snapshot.json">Download snapshot</a><a class="download" href="/api/research/manifest" download="manifest.json">Download manifest</a></div>
+      <p class="subtle">Run <code>python -m datapulse verify-bundle DATABASE DIRECTORY</code> with the matching local paths. The complete startup report is exported, not just the current display selection.</p>
+    </section>
     <footer id="provenance"></footer>
   </div>
 </main>

@@ -218,3 +218,19 @@ python -m datapulse verify-bundle artifacts/retail.sqlite artifacts/bundle
 ## Patch 11 — Forecast and anomaly research dashboard
 
 Run `python scripts/serve.py artifacts/retail.sqlite`, then open [the local research dashboard](http://127.0.0.1:8766/research) or select **Forecast & anomalies** from the retail overview. The page shows the full-period audited startup snapshot, independent of overview filters. Select a forecasting baseline, a validation horizon, or anomaly status. Exact tables accompany the chart. Use fictional source data only; restart the server after changing the warehouse. See [API contract](docs/api.md) and [reporting guide](docs/reporting.md).
+
+## Patch 12 — Browser-to-CLI replay and integrity validation
+
+The research dashboard downloads the original snapshot and manifest. Store both
+files in the same new directory, then follow the [replay guide](docs/reporting.md).
+The API checks the source hash and payload integrity before sending the bytes.
+
+![Actual forecast dashboard with linear trend selected](docs/media/research.jpg)
+
+[Validation and anomaly detail](docs/media/research-anomalies.jpg) ·
+[Mobile research view](docs/media/research-mobile.jpg) ·
+[Real Chromium walkthrough (MP4)](docs/media/research-walkthrough.mp4)
+
+Captures show the passing Patch 11 browser walkthrough before the export links
+were added; Patch 12 extends the same real browser test to verify both downloads.
+[Capture provenance](docs/media/research-capture.md).

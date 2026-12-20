@@ -13,7 +13,8 @@
 - Patch 09: past-only monthly revenue anomaly screening with trailing median/MAD, explicit threshold floor and warmup, direction and evidence for each observation, test fixtures and synthetic example.
 - Patch 10: deterministic single-snapshot analysis bundle with SHA-256 manifest, replay verification, source and parameter tracking, and tamper tests.
 - Patch 11: responsive forecast and anomaly research page, immutable audited startup snapshot served through the PHP API, model/horizon/status controls, HTTP parity and desktop/mobile browser assertions.
-- Next: robustness and end-to-end reporting validation.
+- Patch 12: browser downloads of canonical snapshot and manifest bytes, PHP integrity guard and fail-closed tamper tests, full browser-to-CLI replay and verified real research media.
+- Next: reproducible local container deployment.
 
 Only fictional transaction data is supported. No customer or payment
 details or real business claims.

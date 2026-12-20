@@ -131,3 +131,56 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(data, snapshot(self.db))
         self.assertEqual(self.request("/api/research?model=linear_trend")[0], 400)
         self.assertEqual(self.request("/api/research", method="POST")[0], 405)
+
+    def test_research_downloads_exact_replay(self):
+        from datapulse.reporting import bundle_bytes, verify_bundle
+        expected = bundle_bytes(self.db)
+        with tempfile.TemporaryDirectory() as target:
+            for name in ("snapshot", "manifest"):
+                conn = HTTPConnection("127.0.0.1", self.port, timeout=4)
+                try:
+                    conn.request("GET", "/api/research/" + name)
+                    response = conn.getresponse()
+                    self.assertEqual(response.status, 200)
+                    self.assertEqual(response.getheader("Content-Disposition"),
+                                     f'attachment; filename="{name}.json"')
+                    payload = response.read()
+                    self.assertEqual(payload, expected[name + ".json"])
+                    (Path(target) / (name + ".json")).write_bytes(payload)
+                finally:
+                    conn.close()
+                self.assertEqual(self.request("/api/research/" + name + "?x=1")[0], 400)
+            self.assertTrue(verify_bundle(self.db, target)["verified"])
+
+    def test_bad_research_digest_fails_closed(self):
+        from datapulse.reporting import bundle_bytes
+        files = bundle_bytes(self.db)
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        # Start the same explicit router with a damaged immutable snapshot.
+        env = {**os.environ, "DP_DB": str(self.db), "DP_PORT": str(port),
+               "DP_RESEARCH_SNAPSHOT": files["snapshot.json"].decode() + " ",
+               "DP_RESEARCH_MANIFEST": files["manifest.json"].decode()}
+        process = subprocess.Popen(
+            [shutil.which("php"), "-S", f"127.0.0.1:{port}", "-t", "web/public", "web/router.php"],
+            env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            for _ in range(100):
+                if process.poll() is not None:
+                    self.fail("Tamper test router exited early")
+                try:
+                    conn = HTTPConnection("127.0.0.1", port, timeout=1)
+                    conn.request("GET", "/api/research/snapshot")
+                    response = conn.getresponse()
+                    self.assertEqual(response.status, 503)
+                    self.assertEqual(json.loads(response.read()), {"error":"Warehouse or analytics unavailable"})
+                    conn.close()
+                    break
+                except OSError:
+                    time.sleep(.05)
+            else:
+                self.fail("Tamper test router never started")
+        finally:
+            process.terminate()
+            process.wait(timeout=10)
