@@ -50,3 +50,12 @@ jobs:
       - run: cmp artifacts/backtest.json docs/media/example-backtest.json
       - run: python -m datapulse anomalies artifacts/retail.sqlite --window 6 --floor-cents 10000 > artifacts/anomalies.json
       - run: cmp artifacts/anomalies.json docs/media/example-anomalies.json
+      - run: python -m datapulse report-bundle artifacts/retail.sqlite artifacts/bundle
+      - run: python -m datapulse verify-bundle artifacts/retail.sqlite artifacts/bundle
+      - run: python -m datapulse report-bundle artifacts/retail.sqlite artifacts/bundle-replay
+      - run: diff -r artifacts/bundle artifacts/bundle-replay
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datapulse-reproducible-bundle
+          path: artifacts/bundle/
+          if-no-files-found: error

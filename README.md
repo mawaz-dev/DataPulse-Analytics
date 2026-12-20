@@ -205,3 +205,12 @@ threshold, deviation and high/low/within classification.
 
 Anomaly flags describe deviations, not fraud, security incidents, proven
 business problems or a statistical guarantee.
+
+## Reproducible analysis bundle
+
+Export a full audited analysis snapshot (KPIs, forecasts, backtests and anomalies) and verify it by replaying the same synthetic warehouse. See [reporting guide](docs/reporting.md).
+
+```sh
+python -m datapulse report-bundle artifacts/retail.sqlite artifacts/bundle
+python -m datapulse verify-bundle artifacts/retail.sqlite artifacts/bundle
+```
