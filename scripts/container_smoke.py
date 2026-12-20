@@ -22,16 +22,20 @@ def get(path, **kwargs):
         return response.read()
 
 
-def main():
-    for attempt in range(60):
+def await_health(attempts=60):
+    for attempt in range(attempts):
         try:
             health = json.loads(get("/api/health"))
-        except (URLError, TimeoutError):
-            time.sleep(1)
+        except (URLError, TimeoutError, ConnectionError):
+            if attempt + 1 < attempts:
+                time.sleep(1)
         else:
-            break
-    else:
-        raise RuntimeError("Container did not become ready")
+            return health
+    raise RuntimeError("Container did not become ready")
+
+
+def main():
+    health = await_health()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         db = prepare_demo(root)

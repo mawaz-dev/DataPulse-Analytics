@@ -44,3 +44,18 @@ horizon and anomaly controls only select display rows; they do not mutate
 the bundle. PHP rejects a mismatch between the snapshot and manifest
 before sending either download. Chromium automation performs the downloads
 and independently verifies the result with the Python CLI library.
+
+## Human-readable study
+
+The [committed research report](research-study.md) is rendered from the same
+snapshot on seed 2026 and 1,200 synthetic rows. Follow Patch 14 in the
+README to recreate its exact bytes. It records overall and per-step
+forecast evaluation, all forecast horizons and the full anomaly screen.
+The lowest pooled MAE is computed from exact error totals divided by the
+observation count, not rounded display values; tied baselines are shown
+together. Undetermined rates are marked N/A.
+
+Use `python scripts/research_report.py DATABASE NEW_REPORT.md` with the
+same optional analysis parameters as the bundle. The output is a fresh,
+UTF-8 Markdown report. It supplements rather than replaces the machine
+readable bundle; retain the bundle for independent replay.

@@ -6,6 +6,7 @@ from unittest.mock import patch
 from datapulse.analytics import report
 from datapulse.database import audit_database
 from scripts.container_start import prepare_demo
+from scripts.container_smoke import await_health
 from scripts.serve import start_server
 
 
@@ -32,3 +33,15 @@ class ContainerTests(unittest.TestCase):
     def test_invalid_port_rejected(self):
         with self.assertRaises(ValueError):
             start_server(Path("/nonexistent"), 80)
+
+    def test_startup_connection_reset_is_retried(self):
+        with patch("scripts.container_smoke.get", side_effect=[ConnectionResetError(), b'{"healthy": true}']) as get, \
+             patch("scripts.container_smoke.time.sleep"):
+            self.assertEqual(await_health(attempts=2), {"healthy": True})
+            self.assertEqual(get.call_count, 2)
+
+    def test_startup_retry_remains_bounded(self):
+        with patch("scripts.container_smoke.get", side_effect=ConnectionResetError), \
+             patch("scripts.container_smoke.time.sleep"):
+            with self.assertRaises(RuntimeError):
+                await_health(attempts=2)
