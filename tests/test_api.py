@@ -123,3 +123,11 @@ class ApiTests(unittest.TestCase):
         finally:
             conn.close()
         self.assertEqual(self.request("/api/export?x=1")[0], 400)
+
+    def test_research_snapshot_parity(self):
+        from datapulse.reporting import snapshot
+        status, data, _ = self.request("/api/research")
+        self.assertEqual(status, 200)
+        self.assertEqual(data, snapshot(self.db))
+        self.assertEqual(self.request("/api/research?model=linear_trend")[0], 400)
+        self.assertEqual(self.request("/api/research", method="POST")[0], 405)

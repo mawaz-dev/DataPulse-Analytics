@@ -90,6 +90,27 @@ def main():
             assert actual == expected
             page.screenshot(path=out/"drilldown.jpg", type="jpeg", quality=75)
             page.wait_for_timeout(1300)
+            # The research page has its own full-period audited startup snapshot.
+            from datapulse.reporting import snapshot
+            evidence = snapshot(db)
+            page.get_by_role("link", name="Forecast & anomalies").click()
+            expect(page.locator("#status")).to_have_text("Verified startup snapshot")
+            expect(page.locator("#predictions tr")).to_have_count(3)
+            expect(page.locator("#predictions tr").first.locator("td").last).to_have_text(dollars(evidence["forecast"]["predictions"][0]["last_value"]))
+            page.locator("#model").select_option("linear_trend")
+            expect(page.locator("#predictions tr").first.locator("td").last).to_have_text(dollars(evidence["forecast"]["predictions"][0]["linear_trend"]))
+            page.locator("#step").select_option("2")
+            expect(page.locator("#evaluation tr").first.locator("td").nth(2)).to_have_text(dollars(evidence["backtest"]["metrics"]["last_value"]["by_step"][1]["mae_cents"]))
+            page.locator("#anomaly-filter").select_option("flagged")
+            flags = evidence["anomalies"]["counts"]["high"] + evidence["anomalies"]["counts"]["low"]
+            expect(page.locator("#anomaly-count")).to_have_text(f"{flags} of 24 months")
+            expect(page.locator('#anomaly-rows tr[data-status]')).to_have_count(flags)
+            page.screenshot(path=out/"research.jpg", type="jpeg", quality=80)
+            page.wait_for_timeout(1500)
+            page.locator("#anomaly-filter").select_option("all")
+            page.locator("#anomaly-title").scroll_into_view_if_needed()
+            page.screenshot(path=out/"research-anomalies.jpg", type="jpeg", quality=80)
+            page.wait_for_timeout(1200)
             assert not errors, errors
             video = page.video
             context.close()
@@ -101,6 +122,10 @@ def main():
             expect(mobile.locator("#revenue")).to_have_text(dollars(base["kpis"]["net_revenue_cents"]))
             assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             mobile.screenshot(path=out/"mobile.jpg", type="jpeg", quality=75, full_page=True)
+            mobile.get_by_role("link", name="Forecast & anomalies").click()
+            expect(mobile.locator("#status")).to_have_text("Verified startup snapshot")
+            assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            mobile.screenshot(path=out/"research-mobile.jpg", type="jpeg", quality=75, full_page=True)
             browser.close()
     finally:
         process.terminate()

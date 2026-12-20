@@ -12,7 +12,8 @@
 - Patch 08: expanding-window rolling-origin evaluation, per-horizon and pooled MAE/WAPE, fold-level actuals and prediction evidence, deterministic tests and benchmark example. Added verified real dashboard captures and short walkthrough.
 - Patch 09: past-only monthly revenue anomaly screening with trailing median/MAD, explicit threshold floor and warmup, direction and evidence for each observation, test fixtures and synthetic example.
 - Patch 10: deterministic single-snapshot analysis bundle with SHA-256 manifest, replay verification, source and parameter tracking, and tamper tests.
-- Next: interactive forecast and anomaly exploration.
+- Patch 11: responsive forecast and anomaly research page, immutable audited startup snapshot served through the PHP API, model/horizon/status controls, HTTP parity and desktop/mobile browser assertions.
+- Next: robustness and end-to-end reporting validation.
 
 Only fictional transaction data is supported. No customer or payment
 details or real business claims.

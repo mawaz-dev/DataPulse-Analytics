@@ -28,7 +28,9 @@ if (strlen($uri) > 600 || !preg_match('~^/[a-zA-Z0-9/_.-]*$~D', $path)) {
     json_response(400, ['error'=>'Invalid request target']);
 }
 $assets = ['/' => ['index.html','text/html'], '/style.css'=>['style.css','text/css'],
-           '/app.js'=>['app.js','text/javascript']];
+           '/app.js'=>['app.js','text/javascript'],
+           '/research'=>['research.html','text/html'], '/research.js'=>['research.js','text/javascript'],
+           '/research.css'=>['research.css','text/css']];
 if (array_key_exists($path, $assets)) {
     if ($query !== '') { json_response(400, ['error'=>'No query expected']); }
     [$file, $mime] = $assets[$path];
@@ -36,12 +38,25 @@ if (array_key_exists($path, $assets)) {
     readfile(__DIR__ . '/public/' . $file);
     exit;
 }
-if (!in_array($path, ['/api/health','/api/options','/api/report','/api/export'], true)) {
+if (!in_array($path, ['/api/health','/api/options','/api/report','/api/export','/api/research'], true)) {
     json_response(404, ['error'=>'Not found']);
 }
 try {
     if (!in_array($path, ['/api/report','/api/export'], true) && $query !== '') { throw new InvalidArgumentException('No query expected'); }
     $db = open_warehouse(getenv('DP_DB') ?: '');
+    if ($path === '/api/research') {
+        $payload = getenv('DP_RESEARCH_SNAPSHOT');
+        if ($payload === false || strlen($payload) > 100000) {
+            throw new RuntimeException('Missing or oversized research snapshot');
+        }
+        $snapshot = json_decode($payload, true, 64, JSON_THROW_ON_ERROR);
+        if (($snapshot['synthetic_only'] ?? false) !== true ||
+            ($snapshot['schema_version'] ?? null) !== 1 ||
+            ($snapshot['source_sha256'] ?? '') !== provenance($db)['source_sha256']) {
+            throw new RuntimeException('Research source mismatch; restart the server');
+        }
+        json_response(200, $snapshot);
+    }
     if ($path === '/api/health') { json_response(200, ['healthy'=>true] + provenance($db)); }
     if ($path === '/api/options') {
         json_response(200, ['start'=>START,'end'=>END,'dimensions'=>DIMENSIONS] + provenance($db));
