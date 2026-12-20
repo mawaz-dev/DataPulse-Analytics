@@ -59,3 +59,10 @@ jobs:
           name: datapulse-reproducible-bundle
           path: artifacts/bundle/
           if-no-files-found: error
+      - run: python scripts/research_report.py artifacts/retail.sqlite artifacts/research-study.md
+      - run: cmp artifacts/research-study.md docs/research-study.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datapulse-research-study
+          path: artifacts/research-study.md
+          if-no-files-found: error
