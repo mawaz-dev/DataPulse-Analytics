@@ -27,3 +27,20 @@ Use a fresh output directory. Optional matching arguments for both commands are
 Outputs are deterministic (no wall clock, absolute path or randomness).
 Forecasts are demonstration baselines, not financial predictions; anomaly labels
 are exploratory signals, not fraud findings. All revenue values are USD cents.
+
+## Browser-to-CLI replay
+
+Launch `python scripts/serve.py artifacts/demo.sqlite` and visit
+http://127.0.0.1:8766/research. At the bottom of the page, download the
+snapshot and manifest, save with their original names together in a new
+directory (for example `artifacts/downloaded`), then run:
+
+```sh
+python -m datapulse verify-bundle artifacts/demo.sqlite artifacts/downloaded
+```
+
+The full default startup snapshot is downloaded byte-for-byte. Model,
+horizon and anomaly controls only select display rows; they do not mutate
+the bundle. PHP rejects a mismatch between the snapshot and manifest
+before sending either download. Chromium automation performs the downloads
+and independently verifies the result with the Python CLI library.

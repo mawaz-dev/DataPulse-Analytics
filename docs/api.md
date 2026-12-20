@@ -43,3 +43,7 @@ is computed from the same filtered, read-only report.
 ### GET /api/research
 
 Returns the versioned full-period snapshot defined in [reporting.md](reporting.md), generated once from the audited warehouse by the Python launcher. No query parameters are accepted. The PHP handler checks the source hash against warehouse provenance and fails closed if the snapshot is missing or mismatched. This is an immutable startup report, not a live forecast; restart the local server after replacing the synthetic warehouse. The UI at `/research` filters and selects already-computed evidence without changing the data.
+
+### GET /api/research/snapshot and GET /api/research/manifest
+
+Download the two original canonical JSON files from the startup bundle; the content disposition names are `snapshot.json` and `manifest.json`. The server validates matching source and parameters, file length and SHA-256 before any research response, returning a generic 503 on mismatch. No query parameters are accepted. The downloads reflect the whole report, not selected UI filters. Save them together in a fresh directory and follow the [replay guide](reporting.md).

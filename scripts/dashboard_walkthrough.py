@@ -111,6 +111,18 @@ def main():
             page.locator("#anomaly-title").scroll_into_view_if_needed()
             page.screenshot(path=out/"research-anomalies.jpg", type="jpeg", quality=80)
             page.wait_for_timeout(1200)
+            # Actual browser downloads must replay against the source warehouse.
+            from datapulse.reporting import verify_bundle
+            bundle_dir = out / "downloaded-bundle"
+            bundle_dir.mkdir()
+            for label, filename in (("Download snapshot", "snapshot.json"), ("Download manifest", "manifest.json")):
+                with page.expect_download() as event:
+                    page.get_by_role("link", name=label).click()
+                artifact = event.value
+                assert artifact.suggested_filename == filename
+                artifact.save_as(bundle_dir / filename)
+            assert verify_bundle(db, bundle_dir)["verified"]
+            page.screenshot(path=out/"research-export.jpg", type="jpeg", quality=80)
             assert not errors, errors
             video = page.video
             context.close()

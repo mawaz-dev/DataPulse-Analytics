@@ -25,11 +25,13 @@ def main():
     database = Path(a.database).resolve()
     # Generate the immutable research snapshot from the audited database at startup.
     # Only aggregate synthetic data crosses into PHP, not an arbitrary file path.
-    payload = bundle_bytes(database)["snapshot.json"]
+    bundle = bundle_bytes(database)
+    payload = bundle["snapshot.json"]
     if len(payload) > 100_000:
         p.error("Research snapshot exceeds the supported local size")
     env = {**os.environ, "DP_DB": str(database), "DP_PORT": str(a.port),
-           "DP_RESEARCH_SNAPSHOT": payload.decode("utf-8")}
+           "DP_RESEARCH_SNAPSHOT": payload.decode("utf-8"),
+           "DP_RESEARCH_MANIFEST": bundle["manifest.json"].decode("utf-8")}
     print(f"Audited fictional warehouse — http://127.0.0.1:{a.port}", flush=True)
     # The explicit router controls every path. No public bind or user-supplied database path.
     os.execve(php, [php, "-S", f"127.0.0.1:{a.port}", "-t", str(ROOT / "web/public"),
