@@ -38,6 +38,15 @@ def main(argv=None):
     screening.add_argument("database")
     screening.add_argument("--window", type=int, default=6)
     screening.add_argument("--floor-cents", type=int, default=10000)
+    for name, help_text in (("report-bundle", "Export reproducible analysis bundle"),
+                            ("verify-bundle", "Replay and verify a report bundle")):
+        bundle = commands.add_parser(name, help=help_text)
+        bundle.add_argument("database")
+        bundle.add_argument("directory")
+        bundle.add_argument("--horizon", type=int, default=3)
+        bundle.add_argument("--min-train", type=int, default=12)
+        bundle.add_argument("--window", type=int, default=6)
+        bundle.add_argument("--floor-cents", type=int, default=10000)
     args = p.parse_args(argv)
     try:
         if args.command == "generate":
@@ -59,6 +68,13 @@ def main(argv=None):
         elif args.command == "anomalies":
             from datapulse.anomalies import anomalies
             result = anomalies(args.database, args.window, args.floor_cents)
+        elif args.command in ("report-bundle", "verify-bundle"):
+            from datapulse.reporting import export_bundle, verify_bundle
+            parameters = dict(horizon=args.horizon, min_train=args.min_train,
+                              window=args.window, floor_cents=args.floor_cents)
+            if args.command == "report-bundle":
+                export_bundle(args.database, args.directory, **parameters)
+            result = verify_bundle(args.database, args.directory, **parameters)
         else:
             from datapulse.analytics import Filters, report, export_report
             filters = Filters(start=args.start, end=args.end, store_id=args.store_id,
