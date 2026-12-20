@@ -234,3 +234,12 @@ The API checks the source hash and payload integrity before sending the bytes.
 Captures show the passing Patch 11 browser walkthrough before the export links
 were added; Patch 12 extends the same real browser test to verify both downloads.
 [Capture provenance](docs/media/research-capture.md).
+
+## Patch 13 — Local container deployment
+
+Run the complete fictional dashboard without installing PHP or Python on
+the host (Docker required). Build and run with the loopback-only port,
+non-root user, read-only filesystem and ephemeral warehouse as described
+in the [container guide](docs/container.md). The automated smoke test
+compares the running HTTP endpoints and exported research bundle with the
+independent Python pipeline.

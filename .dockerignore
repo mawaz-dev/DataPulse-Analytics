@@ -1,0 +1,11 @@
+**
+!datapulse/
+!datapulse/*.py
+!sql/
+!sql/schema.sql
+!web/
+!web/**
+!scripts/
+!scripts/serve.py
+!scripts/container_start.py
+!Dockerfile

@@ -1,0 +1,26 @@
+name: DataPulse container
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: docker build -t datapulse-local .
+      - run: |
+          docker run -d --name datapulse-demo --read-only --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:8766:8766 datapulse-local
+          python scripts/container_smoke.py
+          test "$(docker exec datapulse-demo id -u)" = "10001"
+          test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' datapulse-demo)" = "true"
+      - if: always()
+        run: docker logs datapulse-demo || true
+      - if: always()
+        run: docker rm -f datapulse-demo || true
