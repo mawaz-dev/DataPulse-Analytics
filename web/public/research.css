@@ -1,0 +1,9 @@
+.research-panel{margin-bottom:18px}
+.research-panel label{min-width:165px}
+.forecast-dot{background:#a65d18}
+#forecast-chart{height:275px}
+.research-metrics .metric:nth-child(2){border-top-color:#a65d18}
+.research-metrics .metric:nth-child(4){border-top-color:#8b5db3}
+#anomaly-rows tr[data-status="high"] td:last-child,#anomaly-rows tr[data-status="low"] td:last-child{font-weight:700;color:#9d4321}
+#anomaly-count{margin:10px 0 0}
+@media(max-width:520px){.research-panel label{width:100%}#forecast-chart{height:235px}.research-metrics .metric strong{font-size:20px}}

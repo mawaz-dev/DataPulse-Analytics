@@ -214,3 +214,7 @@ Export a full audited analysis snapshot (KPIs, forecasts, backtests and anomalie
 python -m datapulse report-bundle artifacts/retail.sqlite artifacts/bundle
 python -m datapulse verify-bundle artifacts/retail.sqlite artifacts/bundle
 ```
+
+## Patch 11 — Forecast and anomaly research dashboard
+
+Run `python scripts/serve.py artifacts/retail.sqlite`, then open [the local research dashboard](http://127.0.0.1:8766/research) or select **Forecast & anomalies** from the retail overview. The page shows the full-period audited startup snapshot, independent of overview filters. Select a forecasting baseline, a validation horizon, or anomaly status. Exact tables accompany the chart. Use fictional source data only; restart the server after changing the warehouse. See [API contract](docs/api.md) and [reporting guide](docs/reporting.md).

@@ -39,3 +39,7 @@ The attachment is a monthly CSV in canonical column order, with integer
 cents, basis points and unit counts; undefined ratios are empty. It
 contains only canonical month labels and numeric metrics. The response
 is computed from the same filtered, read-only report.
+
+### GET /api/research
+
+Returns the versioned full-period snapshot defined in [reporting.md](reporting.md), generated once from the audited warehouse by the Python launcher. No query parameters are accepted. The PHP handler checks the source hash against warehouse provenance and fails closed if the snapshot is missing or mismatched. This is an immutable startup report, not a live forecast; restart the local server after replacing the synthetic warehouse. The UI at `/research` filters and selects already-computed evidence without changing the data.

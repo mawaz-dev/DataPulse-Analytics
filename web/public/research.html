@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataPulse Analytics — Forecast &amp; anomalies</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/research.css">
+  <script src="/research.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">DP</span>DataPulse <span class="brand-secondary">Analytics</span></div><nav aria-label="Dashboard pages"><a class="nav-link" href="/">Retail overview</a></nav></header>
+<main>
+  <div class="intro"><div><h1>Forecast &amp; anomaly analysis</h1><p>Full-period fictional retail research • independent from overview filters.</p></div><p id="status" role="status" aria-live="polite">Loading verified analysis snapshot…</p></div>
+  <div id="research" hidden>
+    <div class="metrics research-metrics">
+      <article class="metric"><h2>Training cutoff</h2><strong id="cutoff"></strong><p id="training"></p></article>
+      <article class="metric"><h2>Forecast horizon</h2><strong id="horizon"></strong><p>Future months, not observations</p></article>
+      <article class="metric"><h2>Validation origins</h2><strong id="origins"></strong><p>Expanding-window backtest</p></article>
+      <article class="metric"><h2>Screened deviations</h2><strong id="flagged"></strong><p>Exploratory signals, not fraud</p></article>
+    </div>
+    <section class="panel research-panel" aria-labelledby="forecast-title">
+      <div class="section-heading"><div><h2 id="forecast-title">Monthly revenue &amp; forecast</h2><p>Observed revenue and selected baseline projection (USD).</p></div>
+      <label>Forecast model<select id="model"><option value="last_value">Last value</option><option value="seasonal_naive">Seasonal naive</option><option value="linear_trend">Linear trend</option></select></label></div>
+      <div class="legend"><span class="series"><i class="revenue-dot"></i>Observed</span><span class="series"><i class="forecast-dot"></i>Forecast</span></div>
+      <canvas id="forecast-chart" role="img" aria-label="Historical revenue and selected forecast; exact historical values are in the anomaly table. Forecast rows are below."></canvas>
+      <div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Forecast month</th><th scope="col">Predicted revenue (USD)</th></tr></thead><tbody id="predictions"></tbody></table></div>
+    </section>
+    <section class="panel research-panel" aria-labelledby="evaluation-title">
+      <div class="section-heading"><div><h2 id="evaluation-title">Rolling-origin validation</h2><p>Lower error means better fit to these fictional held-out months only.</p></div><label>Evaluation horizon<select id="step"><option value="overall">All forecast steps</option></select></label></div>
+      <div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Baseline</th><th scope="col">Observations</th><th scope="col">MAE (USD)</th><th scope="col">WAPE</th></tr></thead><tbody id="evaluation"></tbody></table></div>
+    </section>
+    <section class="panel research-panel" aria-labelledby="anomaly-title">
+      <div class="section-heading"><div><h2 id="anomaly-title">Historical anomaly screening</h2><p id="anomaly-note"></p></div><label>Show months<select id="anomaly-filter"><option value="all">All months</option><option value="flagged">Flagged only</option><option value="high">High</option><option value="low">Low</option><option value="within">Within threshold</option><option value="insufficient_history">Warmup</option></select></label></div>
+      <p id="anomaly-count" class="subtle" role="status"></p>
+      <div class="scroll-table" tabindex="0"><table><thead><tr><th scope="col">Month</th><th scope="col">Observed (USD)</th><th scope="col">Baseline (USD)</th><th scope="col">Threshold (USD)</th><th scope="col">Deviation (USD)</th><th scope="col">Status</th></tr></thead><tbody id="anomaly-rows"></tbody></table></div>
+    </section>
+    <footer id="provenance"></footer>
+  </div>
+</main>
+</body>
+</html>
