@@ -66,3 +66,15 @@ jobs:
           name: datapulse-research-study
           path: artifacts/research-study.md
           if-no-files-found: error
+      - run: |
+          python scripts/source_release.py build artifacts/datapulse-source.zip --ref HEAD > artifacts/source-release.json
+          python scripts/source_release.py build artifacts/datapulse-source-replay.zip --ref HEAD
+          cmp artifacts/datapulse-source.zip artifacts/datapulse-source-replay.zip
+          python scripts/source_release.py verify artifacts/datapulse-source.zip --ref HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datapulse-audited-source
+          path: |
+            artifacts/datapulse-source.zip
+            artifacts/source-release.json
+          if-no-files-found: error

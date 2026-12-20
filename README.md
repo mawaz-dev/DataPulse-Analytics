@@ -262,3 +262,16 @@ See the measured chart and original real dashboard captures above for
 visual evidence on the same seeded example. Changing inputs or analysis
 parameters changes the report; use a fresh output path. No findings
 generalize to real businesses.
+
+## Patch 15 — Audited source distribution
+
+The final milestone adds a deterministic source ZIP with a commit-bound
+manifest and per-file SHA-256 checksums, independently replayed directly
+from committed Git objects. The CI workflow verifies the archive and
+publishes the exact ZIP and checksum summary as an Actions artifact.
+See the [release guide](docs/release.md) for downloading and verifying
+the source, then follow the local or container setup instructions.
+
+All fifteen development milestones are implemented for this fictional
+research prototype. Use the verified synthetic data only; no production
+deployment or real-business performance claim is made.

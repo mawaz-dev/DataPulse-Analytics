@@ -16,7 +16,8 @@
 - Patch 12: browser downloads of canonical snapshot and manifest bytes, PHP integrity guard and fail-closed tamper tests, full browser-to-CLI replay and verified real research media.
 - Patch 13: non-root local container, deterministic ephemeral warehouse, read-only runtime, loopback-only port publication and HTTP parity smoke test.
 - Patch 14: deterministic human-readable research report, measured KPI tables, exact baseline comparison, full anomaly evidence, replay tests and committed synthetic study.
-- Next: audited source release.
+- Patch 15: audited commit-bound canonical source archive, per-file manifest, strict archive replay and integrity tests, CI source distribution and release guide.
+- Final milestone implemented; use the verified CI artifact and release guide.
 
 Only fictional transaction data is supported. No customer or payment
 details or real business claims.
